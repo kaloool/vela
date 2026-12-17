@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Verlauf</title>
+<link rel="stylesheet" href="intern.css">
+</head>
+<body>
+<main>
+  <div class="head">
+    <h1>Verlauf</h1>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Durchsuchen …" aria-label="Verlauf durchsuchen">
+      <button class="wbtn danger" id="clear">Verlauf löschen</button>
+    </div>
+  </div>
+  <div class="confirm" id="ask" hidden><span>Wirklich den ganzen Verlauf löschen? Das geht nicht rückgängig.</span><button class="wbtn pri" id="yes">Ja, löschen</button><button class="wbtn" id="no">Abbrechen</button></div>
+  <div id="out"></div>
+  <p class="msg" id="msg"></p>
+</main>
+<script src="intern.js"></script>
+<script src="verlauf.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+{
+  "name": "vela",
+  "productName": "Vela",
+  "version": "0.7.0",
+  "description": "Vela – a calm, modern web browser",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "symbol": "electron werkzeuge/symbol-bauen.js",
+    "dist": "node werkzeuge/vorbereiten.js && node werkzeuge/lizenzen.js && electron-builder --win nsis",
+    "dist:release": "node werkzeuge/vorbereiten.js --release && node werkzeuge/lizenzen.js && electron-builder --win nsis --publish always"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3",
+    "electron-updater": "^6.8.11"
+  },
+  "author": "kaloool",
+  "build": {
+    "appId": "de.leuchtfeuer.browser",
+    "productName": "Vela",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload-ui.js",
+      "preload-start.js",
+      "quelle.json",
+      "ui/**/*",
+      "start/**/*",
+      "build/icon.ico",
+      "package.json",
+      "LICENSE",
+      "DRITTANBIETER-LIZENZEN.txt"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Vela",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Vela-Setup-${version}.${ext}",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "uninstallDisplayName": "Vela",
+      "license": "LICENSE"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "kaloool",
+        "repo": "vela",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "license": "MIT",
+  "homepage": "https://kaloool.github.io/vela/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kaloool/vela.git"
+  },
+  "overrides": {
+    "electron-updater": {
+      "semver": "^7.8.6"
+    }
+  }
+}

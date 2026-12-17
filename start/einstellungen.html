@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Einstellungen</title>
+<link rel="stylesheet" href="intern.css">
+<style>
+.set{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border-bottom:1px solid var(--wl)}
+.set:last-child{border-bottom:0}
+.set b{display:block;font-weight:600}
+.set small{color:var(--ws);font-size:13px}
+.sw{position:relative;width:44px;height:24px;flex:none;border:0;border-radius:12px;background:var(--wl);cursor:pointer;padding:0}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .15s}
+.sw[aria-checked=true]{background:var(--wn)}
+.sw[aria-checked=true]::after{left:23px}
+.sw:focus-visible,.cols button:focus-visible,.seg button:focus-visible{outline:2px solid var(--wn);outline-offset:2px}
+.cols{display:flex;gap:8px;flex-wrap:wrap}
+.cols button{width:30px;height:30px;border-radius:50%;border:3px solid var(--wp);background:var(--c);cursor:pointer;padding:0;box-shadow:0 0 0 1px var(--wl)}
+.cols button[aria-pressed=true]{box-shadow:0 0 0 2px var(--c)}
+.seg{display:flex;background:var(--wb);border:1px solid var(--wl);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;color:var(--ws);font:600 13px "Segoe UI Variable Text","Segoe UI",sans-serif;padding:6px 12px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--wp);color:var(--wi);box-shadow:0 1px 3px #0003}
+.big{width:40px;height:40px;flex:none}
+@media(prefers-reduced-motion:reduce){.sw::after{transition:none}}
+.perm{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--wl)}
+.perm:last-child{border-bottom:0}
+.perm b{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 4px 3px 10px;border-radius:12px;background:var(--wb);border:1px solid var(--wl)}
+.tag.ok{color:#2f9e72}.tag.no{color:var(--danger)}
+.tag button{border:0;background:none;color:var(--ws);cursor:pointer;width:20px;height:20px;border-radius:10px;padding:0;font-size:14px;line-height:1}
+.tag button:hover{background:var(--wl);color:var(--wi)}
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><h1>Einstellungen</h1></div>
+
+  <h2>Aussehen</h2>
+  <div class="list">
+    <div class="set"><div><b>Erscheinungsbild</b><small>Hell, dunkel oder wie bei Windows eingestellt</small></div><div class="seg" id="theme" role="group" aria-label="Erscheinungsbild"><button data-theme="system">Wie Windows</button><button data-theme="light">Hell</button><button data-theme="dark">Dunkel</button></div></div>
+    <div class="set"><div><b>Sprache</b><small>Language – Automatisch = wie Windows</small></div><div class="seg" id="lang" role="group" aria-label="Sprache"><button data-lang="auto">Automatisch</button><button data-lang="de" translate="no">Deutsch</button><button data-lang="en" translate="no">English</button></div></div>
+    <div class="set"><div><b>Akzentfarbe</b><small>Farbe für den aktiven Tab, Knöpfe und Schalter</small></div><div class="cols" id="accents"></div></div>
+  </div>
+
+  <h2>Suchen und Surfen</h2>
+  <div class="list">
+    <div class="set"><div><b>Suchmaschine</b><small>Wird benutzt, wenn du in die Adressleiste keine Adresse tippst</small></div>
+      <select id="search" aria-label="Suchmaschine"><option value="duckduckgo">DuckDuckGo</option><option value="google">Google</option><option value="bing">Bing</option><option value="ecosia">Ecosia</option><option value="startpage">Startpage</option></select></div>
+    <div class="set"><div><b>Werbeblocker</b><small>Blockiert Werbung und Tracker (Filterlisten von Ghostery). Seit dem Start blockiert: <span id="blocked">0</span></small></div><button class="sw" role="switch" data-key="adblock" aria-label="Werbeblocker"></button></div>
+    <div class="set"><div><b>Tabs beim Neustart wiederherstellen</b><small>Öffnet beim nächsten Start dieselben Tabs wieder</small></div><button class="sw" role="switch" data-key="restoreTabs" aria-label="Tabs wiederherstellen"></button></div>
+  </div>
+
+  <h2>Passwörter</h2>
+  <div class="list">
+    <div class="set"><div><b>Passwortmanager</b><small>Vela speichert selbst keine Passwörter. Dein Tresor öffnet sich über das Schlüssel-Symbol links und hat seinen eigenen, abgeschotteten Speicher. Benutzername oder Passwort im Tresor kopieren und auf der Webseite einfügen.</small></div>
+      <select id="pwm" aria-label="Passwortmanager"></select></div>
+    <div class="set"><div><b>Tresor öffnen</b><small>Noch kein Konto? Im Tresor auf „Konto erstellen“ klicken – Bitwarden ist kostenlos und Open Source. Das Hauptpasswort gut merken: niemand kann es zurücksetzen.</small></div><button class="wbtn pri" id="pwopen">Tresor öffnen</button></div>
+  </div>
+
+  <h2>Sicherheits-Updates</h2>
+  <div class="list">
+    <div class="set"><div><b id="updt">Wird geprüft …</b><small id="upds"></small></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="wbtn" id="updcheck">Jetzt prüfen</button><button class="wbtn pri" id="updrun" hidden>Jetzt aktualisieren</button></div></div>
+  </div>
+  <p class="msg" id="updmsg"></p>
+
+  <h2>Downloads</h2>
+  <div class="list">
+    <div class="set"><div><b>Bei jedem Download fragen, wo er gespeichert wird</b><small id="dldir"></small></div><button class="sw" role="switch" data-key="askDownload" aria-label="Speicherort fragen"></button></div>
+  </div>
+
+  <h2>Datenschutz</h2>
+  <div class="list">
+    <div class="set"><div><b>Verlauf beim Schließen löschen</b><small>Vela vergisst beim Beenden, welche Seiten du besucht hast</small></div><button class="sw" role="switch" data-key="clearHistoryOnExit" aria-label="Verlauf beim Schließen löschen"></button></div>
+    <div class="set"><div><b>Cookies und Zwischenspeicher löschen</b><small>Meldet dich überall ab (auch bei YouTube Music, Discord, WhatsApp)</small></div><button class="wbtn danger" id="wipe">Löschen …</button></div>
+  </div>
+  <h2>Website-Berechtigungen</h2>
+  <div class="list" id="perms"></div>
+  <p class="muted" style="white-space:normal;margin:8px 2px 0">Wenn eine Seite deine Kamera, dein Mikrofon, deinen Standort oder Benachrichtigungen möchte, fragt Vela dich oben in einer Leiste. Deine Antwort wird hier gemerkt.</p>
+  <div class="confirm" id="ask" hidden style="margin-top:10px"><span>Wirklich alle Cookies und den Zwischenspeicher löschen? Du wirst überall abgemeldet.</span><button class="wbtn pri" id="yes">Ja, löschen</button><button class="wbtn" id="no">Abbrechen</button></div>
+  <p class="msg" id="msg"></p>
+
+  <h2>Über Vela</h2>
+  <div class="list"><div class="set"><div><b>Vela <span id="ver"></span></b><small id="eng"></small></div><img class="big" src="vela.png" alt=""></div>
+    <div class="set"><div><b>Open Source</b><small>Vela ist kostenlos und quelloffen (MIT-Lizenz)</small></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><a class="wbtn" href="/datenschutz.html" style="text-decoration:none;display:inline-flex;align-items:center">Datenschutz</a><a class="wbtn" href="/lizenzen.html" style="text-decoration:none;display:inline-flex;align-items:center">Lizenzen</a><a class="wbtn" id="home" href="#" target="_blank" hidden style="text-decoration:none;display:inline-flex;align-items:center">Webseite</a></div></div></div>
+</main>
+<script src="intern.js"></script>
+<script src="einstellungen.js"></script>
+</body>
+</html>

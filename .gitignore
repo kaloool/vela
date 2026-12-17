@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# wird beim Bauen erzeugt
+quelle.json
+DRITTANBIETER-LIZENZEN.txt

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b7cfa"/>
+      <stop offset="1" stop-color="#9a5cf0"/>
+    </linearGradient>
+    <linearGradient id="sail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e4e8ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="56" fill="url(#bg)"/>
+  <!-- Großsegel -->
+  <path d="M138 44 C 170 86, 190 132, 196 176 L 138 176 Z" fill="url(#sail)"/>
+  <!-- Vorsegel -->
+  <path d="M122 72 C 100 104, 84 140, 76 176 L 122 176 Z" fill="#ffffff" opacity=".78"/>
+  <!-- Rumpf -->
+  <path d="M60 188 H 204 L 186 212 H 78 Z" fill="#ffffff"/>
+  <!-- kleiner Stern (Sternbild Vela) -->
+  <path d="M84 52 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z" fill="#ffffff" opacity=".9"/>
+</svg>

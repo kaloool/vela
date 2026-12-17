@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Notizen</title>
+<link rel="stylesheet" href="intern.css">
+<style>
+main{padding:14px;display:flex;flex-direction:column;gap:10px;min-height:100vh}
+h1{font-size:17px}
+.site{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+textarea{flex:1;min-height:240px;resize:vertical;font:14.5px/1.55 "Segoe UI Variable Text","Segoe UI",sans-serif;padding:10px 12px;background:var(--wp);border:1px solid var(--wl);color:var(--wi);border-radius:10px}
+textarea:focus{outline:0;border-color:var(--wn);box-shadow:0 0 0 3px color-mix(in srgb,var(--wn) 20%,transparent)}
+textarea:disabled{opacity:.5}
+.others .row{padding:6px 8px;cursor:pointer}
+.others .main small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+</style>
+</head>
+<body>
+<main>
+  <h1>Notizen</h1>
+  <div><div class="site" id="site"></div><small class="muted" id="hint"></small></div>
+  <textarea id="txt" aria-label="Notiz zu dieser Seite" placeholder="Schreib hier deine Notizen zu dieser Webseite. Sie werden automatisch gespeichert."></textarea>
+  <small class="muted" id="saved"></small>
+  <h2>Andere Notizen</h2>
+  <div class="list others" id="others"></div>
+</main>
+<script src="intern.js"></script>
+<script src="notizen.js"></script>
+</body>
+</html>

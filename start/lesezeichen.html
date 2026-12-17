@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Lesezeichen</title>
+<link rel="stylesheet" href="intern.css">
+<style>
+.edit{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto auto;gap:8px;flex:1}
+@media(max-width:700px){.edit{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <h1>Lesezeichen</h1>
+    <div class="tools"><input type="search" id="q" placeholder="Durchsuchen …" aria-label="Lesezeichen durchsuchen"></div>
+  </div>
+  <p class="muted">Neues Lesezeichen: auf einer Seite in der Adressleiste auf den Stern klicken (oder Strg+D).</p>
+  <div id="out"></div>
+  <p class="msg" id="msg"></p>
+  <datalist id="folders"></datalist>
+</main>
+<script src="intern.js"></script>
+<script src="lesezeichen.js"></script>
+</body>
+</html>

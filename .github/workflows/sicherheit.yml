@@ -1,0 +1,29 @@
+# Schaut jeden Tag, ob es ein Sicherheits-Update für den Chromium-Motor (Electron) gibt.
+# Wenn ja: Electron aktualisieren, Version erhöhen, neues Release bauen.
+# Alle installierten Velas laden das Update dann automatisch.
+name: Sicherheits-Updates
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.bump.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - id: bump
+        run: node werkzeuge/electron-pruefen.js
+  release:
+    needs: pruefen
+    if: needs.pruefen.outputs.tag != ''
+    uses: ./.github/workflows/release.yml
+    with:
+      ref: ${{ needs.pruefen.outputs.tag }}

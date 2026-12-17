@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startseite</title>
+<style>
+:root{color-scheme:dark;--wb:#18191c;--wp:#222327;--wl:#303138;--wn:#5b7cfa;--wi:#e9e9ec;--ws:#9a9ba5;--glass:#222327d9;--sh:0 1px 2px #0003,0 8px 24px -12px #0008}
+@media (prefers-color-scheme: light){:root{color-scheme:light;--wb:#f4f5f7;--wp:#ffffff;--wl:#e1e3e8;--wi:#1d1e22;--ws:#5e626d;--glass:#ffffffd9;--sh:0 1px 2px #0000000f,0 8px 24px -12px #0003}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--wb)}
+body{margin:0;min-height:100vh;color:var(--wi);font:14.5px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;background:var(--wb)}
+/* Hintergrund-Ebenen */
+.bg{position:fixed;inset:0;display:none;pointer-events:none;overflow:hidden}
+body[data-bg=grid] #bgc,body[data-bg=video] #bgv,body[data-bg=yt] #bgy,body[data-bg=glow] #bgg{display:block}
+#bgc{width:100%;height:100%}
+#bgv{width:100%;height:100%;object-fit:cover}
+#bgy iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);border:0}
+#bgg{background:radial-gradient(60% 50% at 15% 0%,color-mix(in srgb,var(--wn) 26%,transparent),transparent 70%),radial-gradient(50% 45% at 90% 10%,color-mix(in srgb,#a06cf6 20%,transparent),transparent 70%),radial-gradient(70% 50% at 50% 110%,color-mix(in srgb,#3fb6a8 14%,transparent),transparent 70%)}
+.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,#00000010,#00000066 75%);display:none}
+body[data-bg=video] .shade,body[data-bg=yt] .shade{display:block}
+main{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:20px clamp(16px,3vw,44px) 40px}
+/* Kopf */
+.bgbar{display:flex;justify-content:flex-end;position:relative;z-index:3}
+h1{margin:clamp(10px,5vh,56px) 0 0;text-align:center;font:600 clamp(28px,3.4vw,40px)/1.2 "Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.01em}
+body[data-bg=video] h1,body[data-bg=yt] h1{color:#fff;text-shadow:0 2px 12px #0008}
+.search{max-width:640px;margin:20px auto 34px;display:flex;align-items:center;gap:10px;border:1px solid var(--wl);border-radius:26px;padding:0 20px;background:var(--wp);box-shadow:var(--sh)}
+.search:focus-within{border-color:var(--wn);box-shadow:0 0 0 4px color-mix(in srgb,var(--wn) 18%,transparent),var(--sh)}
+.search svg{width:18px;height:18px;fill:none;stroke:var(--ws);stroke-width:2;flex:none}
+.search input{flex:1;height:50px;border:0;outline:0;background:none;color:var(--wi);font:16px "Segoe UI Variable Text","Segoe UI",sans-serif}
+/* Knöpfe */
+.wbtn{font:600 13.5px "Segoe UI Variable Text","Segoe UI",sans-serif;min-height:36px;padding:7px 14px;border:1px solid var(--wl);background:var(--glass);color:var(--wi);border-radius:8px;cursor:pointer;backdrop-filter:blur(10px)}
+.wbtn:hover{background:var(--wp)}
+.wbtn[aria-pressed=true],.wbtn.pri{background:var(--wn);border-color:var(--wn);color:#fff}
+.wbtn:focus-visible,.del:focus-visible,.cols button:focus-visible,.dot:focus-visible,.tile:focus-visible{outline:2px solid var(--wn);outline-offset:2px}
+.wbtn:disabled{opacity:.35;cursor:default}
+/* Hintergrund-Menü */
+.bgpop{position:absolute;right:0;top:44px;width:320px;background:var(--wp);border:1px solid var(--wl);border-radius:14px;padding:14px;display:grid;gap:8px;box-shadow:0 20px 50px -20px #0009}
+.bgpop[hidden]{display:none}
+.bgpop>b{font-size:15px;font-weight:600}
+.opt{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border:1px solid var(--wl);border-radius:10px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--wn);background:color-mix(in srgb,var(--wn) 10%,transparent)}
+.opt input{accent-color:var(--wn);width:18px;height:18px;margin:0}
+.row{display:flex;gap:6px}
+.row input,.tform input{flex:1;font:14px "Segoe UI Variable Text","Segoe UI",sans-serif;padding:8px 12px;min-height:38px;background:var(--wb);border:1px solid var(--wl);color:var(--wi);border-radius:8px;width:100%}
+.row input:focus,.tform input:focus{outline:0;border-color:var(--wn);box-shadow:0 0 0 3px color-mix(in srgb,var(--wn) 20%,transparent)}
+small{color:var(--ws);font-size:13px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+label.wbtn{display:inline-flex;align-items:center;justify-content:center}
+label.wbtn:focus-within{outline:2px solid var(--wn);outline-offset:2px}
+/* Karten */
+.thead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.thb{display:flex;gap:8px}
+.thead>span{font-weight:600;font-size:14px;background:var(--glass);padding:5px 12px;border-radius:8px;backdrop-filter:blur(10px)}
+.note small{background:var(--glass);padding:4px 12px;border-radius:8px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tw{position:relative}
+.tile{display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;background:var(--wp);border:1px solid var(--wl);border-radius:12px;padding:0;text-align:left;font:14px "Segoe UI Variable Text","Segoe UI",sans-serif;color:var(--wi);text-decoration:none;cursor:pointer;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 2px 4px #0002,0 14px 30px -14px #0009}
+.shot{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 30%,var(--wp)),color-mix(in srgb,var(--c) 8%,var(--wp)))}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ln{display:none}
+.big{position:absolute;inset:0;display:grid;place-items:center;font:600 40px/1 "Segoe UI Variable Display","Segoe UI",sans-serif;color:var(--c)}
+.cap{display:flex;align-items:center;gap:8px;padding:9px 12px 10px}
+.cap::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.cap>span{display:grid;gap:0;flex:1}
+.cap em{font-style:normal;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cap small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.ed .tile{border-style:dashed}
+.del{position:absolute;top:-9px;right:-9px;width:28px;height:28px;border-radius:50%;border:2px solid var(--wb);background:#e5484d;color:#fff;font:700 16px/1 sans-serif;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;color:var(--ws);padding:34px 16px;border:1px dashed var(--wl);border-radius:12px;background:var(--glass)}
+.pager{display:flex;justify-content:center;align-items:center;gap:2px;margin-top:18px;flex-wrap:wrap}
+.pager small{margin-left:8px}
+.dot{width:28px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--wl)}
+.dot[aria-current=true]::before{width:20px;border-radius:4px;background:var(--wn)}
+/* Formular */
+.tform{max-width:460px;margin:20px auto 0;background:var(--wp);border:1px solid var(--wl);border-radius:14px;padding:18px;display:grid;gap:6px;box-shadow:0 20px 50px -20px #0009}
+.tform[hidden],.toast[hidden]{display:none}
+.tform.drop{border-color:var(--wn);border-style:dashed}
+.tform>b{font-size:18px;font-weight:600}
+.tform label:not(.wbtn),.lbl{font-size:13px;color:var(--ws);margin-top:6px}
+.cols{display:flex;gap:8px;flex-wrap:wrap}
+.cols button{width:30px;height:30px;border-radius:50%;border:3px solid var(--wp);background:var(--c);cursor:pointer;box-shadow:0 0 0 1px var(--wl)}
+.cols button[aria-pressed=true]{box-shadow:0 0 0 2px var(--c)}
+.imgrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.imgrow>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.imgrow small{width:100%}
+.thumb{width:120px;aspect-ratio:16/10;border-radius:8px;border:1px dashed var(--wl);background:var(--wb) center top/cover no-repeat;flex:none}
+.err{color:#e5484d;font-size:14px;margin:4px 0 0}
+.tbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.toast{max-width:520px;margin:14px auto 0;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--wp);border:1px solid var(--wl);border-radius:10px;padding:6px 6px 6px 14px;box-shadow:var(--sh)}
+.note{text-align:center;margin-top:16px}
+.bgnote{max-width:640px;margin:10px auto 0;padding:10px 14px;border:1px solid #e8833a;border-radius:10px;background:var(--wp);font-size:14px}
+.bgnote[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+</style>
+</head>
+<body data-bg="grid">
+<canvas class="bg" id="bgc"></canvas>
+<video class="bg" id="bgv" muted loop playsinline></video>
+<div class="bg" id="bgy"></div>
+<div class="bg" id="bgg"></div>
+<div class="shade"></div>
+<main>
+  <div class="bgbar">
+    <button type="button" class="wbtn" id="bgb" aria-expanded="false">Hintergrund</button>
+    <div class="bgpop" id="bgpop" hidden>
+      <b>Hintergrund</b>
+      <label class="opt"><input type="radio" name="bg" value="yt"> YouTube-Video (ohne Ton)</label>
+      <div class="row"><input id="ytin" autocomplete="off" spellcheck="false" placeholder="YouTube-Link einfügen" aria-label="YouTube-Link"><button type="button" class="wbtn pri" id="ytok">OK</button></div>
+      <small id="ytmsg">Zum Beispiel youtube.com/watch?v=… oder youtu.be/…</small>
+      <label class="opt"><input type="radio" name="bg" value="video"> Eigenes Video (ohne Ton)</label>
+      <label class="wbtn">Video vom PC wählen<input type="file" id="bgfile" accept="video/mp4,video/webm" class="vh"></label>
+      <small id="bgmsg">MP4 oder WebM, läuft in Dauerschleife.</small>
+      <label class="opt"><input type="radio" name="bg" value="glow"> Ruhiger Farbverlauf</label>
+      <label class="opt"><input type="radio" name="bg" value="grid"> Sanfte Wellen (bewegt)</label>
+    </div>
+  </div>
+  <p class="bgnote" id="bgnote" hidden></p>
+  <h1 id="hello">Hallo!</h1>
+  <form class="search" id="sf" autocomplete="off">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" placeholder="Suchen oder Adresse eingeben" aria-label="Suchen oder Adresse eingeben" spellcheck="false">
+  </form>
+  <div class="thead"><span>Meine Seiten</span><div class="thb"><button type="button" class="wbtn" id="addb">+ Seite</button><button type="button" class="wbtn" id="edit" aria-pressed="false">Bearbeiten</button></div></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="pager" id="pager"></div>
+  <form class="tform" id="tf" hidden novalidate>
+    <b id="tft">Neue Seite</b>
+    <label for="tn">Name</label><input id="tn" maxlength="24" autocomplete="off" placeholder="z. B. YouTube">
+    <label for="tu">Adresse</label><input id="tu" autocomplete="off" spellcheck="false" placeholder="z. B. youtube.com">
+    <span class="lbl">Farbe</span><div class="cols" id="cols"></div>
+    <span class="lbl">Eigenes Vorschaubild (sonst macht Vela selbst eins, wenn du die Seite besuchst)</span>
+    <div class="imgrow"><div class="thumb" id="thumb"></div><div><label class="wbtn">Bild wählen<input type="file" id="tfile" accept="image/*" class="vh"></label><button type="button" class="wbtn" id="timgdel" hidden>Bild entfernen</button><small>oder einen Screenshot mit Strg+V einfügen oder hierher ziehen</small></div></div>
+    <p class="err" id="terr" hidden></p>
+    <div class="tbtns"><button type="submit" class="wbtn pri">Speichern</button><button type="button" class="wbtn" id="tcancel">Abbrechen</button></div>
+  </form>
+  <div class="toast" id="toast" hidden><span id="tmsg"></span><button type="button" class="wbtn" id="undo">Rückgängig</button></div>
+  <p class="note"><small>Tipp: Besuch eine Seite einmal, dann zeigt ihre Karte ein echtes Vorschaubild.</small></p>
+</main>
+<script src="start.js"></script>
+</body>
+</html>

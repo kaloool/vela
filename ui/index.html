@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<script src="../start/uebersetzer.js"></script>
+<title>Vela</title>
+<style>
+/* Vela – ruhig und modern. Dunkel/hell folgt der Einstellung (prefers-color-scheme). */
+:root{color-scheme:dark;--strip:#131417;--chrome:#1e1f23;--field:#2a2b31;--hover:#ffffff0f;--line:#2e2f36;--ink:#e9e9ec;--soft:#9a9ba5;--neon:#5b7cfa;--top:84px;--side:52px;--ok:#3fb68b}
+@media (prefers-color-scheme: light){:root{color-scheme:light;--strip:#e2e5ea;--chrome:#f7f8fa;--field:#e8ebf0;--hover:#0000000b;--line:#d7dae0;--ink:#1d1e22;--soft:#5e626d;--ok:#1f8a63}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--chrome);color:var(--ink);font:13px "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow:hidden;user-select:none}
+button{font:inherit;color:inherit}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Tab-Leiste */
+.tabs{height:40px;display:flex;align-items:flex-end;gap:0;padding:0 8px;background:var(--strip);overflow:hidden}
+.logo{flex:none;width:22px;height:22px;margin:0 10px 9px 6px}
+.tab{flex:0 1 220px;position:relative;display:flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 12px;border-radius:9px 9px 0 0;background:transparent;color:var(--soft);cursor:pointer;font-size:12.5px}
+.tab::after{content:"";position:absolute;right:0;top:9px;bottom:9px;width:1px;background:var(--line)}
+.tab.on::after,.tab:has(+.tab.on)::after,.tab:hover::after,.tab:has(+.tab:hover)::after{opacity:0}
+.tab:hover{background:var(--hover);color:var(--ink)}
+.tab.on{background:var(--chrome);color:var(--ink)}
+.tab.on::before{content:"";position:absolute;left:12px;right:12px;top:0;height:2px;border-radius:0 0 2px 2px;background:var(--neon)}
+.tab .t{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tab img{width:16px;height:16px;flex:none;border-radius:3px}
+.tab i{width:16px;height:16px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--soft) 35%,transparent)}
+.tab.load i{background:none;border:2px solid color-mix(in srgb,var(--neon) 25%,transparent);border-top-color:var(--neon);animation:spin .8s linear infinite}
+.tab .snd{width:14px;height:14px;flex:none;color:var(--neon)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tab .x{flex:none;width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:6px;background:none;cursor:pointer;opacity:.65;padding:0}
+.tab .x:hover{opacity:1;background:var(--hover)}
+.tab .x svg{width:12px;height:12px}
+.plus{flex:none;width:30px;height:30px;margin:0 0 2px 6px;border:0;border-radius:8px;background:none;color:var(--soft);cursor:pointer;display:grid;place-items:center}
+.plus:hover{background:var(--hover);color:var(--ink)}
+.plus svg{width:16px;height:16px}
+/* Adressleiste */
+.bar{height:44px;display:flex;align-items:center;gap:2px;padding:0 8px;background:var(--chrome);border-bottom:1px solid var(--line)}
+.ic{width:32px;height:32px;flex:none;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--soft);cursor:pointer;padding:0;position:relative}
+.ic:hover:not(:disabled){color:var(--ink);background:var(--hover)}
+.ic:disabled{opacity:.35;cursor:default}
+.ic.on{color:var(--neon)}
+.ic.on svg.fill{fill:currentColor}
+.ic:focus-visible,.tab:focus-visible,.plus:focus-visible,.app:focus-visible{outline:2px solid var(--neon);outline-offset:-2px}
+form{flex:1;display:flex;align-items:center;gap:8px;height:32px;margin:0 8px;padding:0 4px 0 14px;background:var(--field);border:1px solid transparent;border-radius:16px}
+form:focus-within{border-color:var(--neon);background:var(--chrome);box-shadow:0 0 0 3px color-mix(in srgb,var(--neon) 18%,transparent)}
+form>svg{width:14px;height:14px;flex:none}
+#lock{color:var(--soft)}
+#lock.no{color:#d9822b}
+#url{flex:1;height:100%;border:0;outline:0;background:none;color:var(--ink);font:13.5px "Segoe UI Variable Text","Segoe UI",sans-serif;user-select:text}
+#url::placeholder{color:var(--soft)}
+#star{width:26px;height:26px;border-radius:13px}
+.chip{flex:none;font-size:12px;color:var(--soft);border-radius:14px;padding:5px 10px;white-space:nowrap;display:flex;align-items:center;gap:6px;background:var(--field)}
+.chip b{color:var(--ink);font-weight:600}
+.chip svg{width:14px;height:14px}
+#shield{cursor:pointer}
+#shield:not(.off) svg{color:var(--ok)}
+.chip.off b{color:var(--soft);font-weight:400}
+/* Seitenleiste */
+.side{position:fixed;left:0;top:var(--top);bottom:0;width:var(--side);display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:8px;background:var(--chrome);border-right:1px solid var(--line)}
+.side .ic,.app{width:38px;height:38px;border-radius:10px}
+.side .ic.on,.app.on{color:var(--neon);background:color-mix(in srgb,var(--neon) 15%,transparent)}
+.sep{width:22px;height:1px;background:var(--line);margin:4px 0}
+.app{display:grid;place-items:center;border:0;background:none;color:var(--soft);cursor:pointer;padding:0;position:relative}
+.app svg{width:19px;height:19px}
+.app:hover{background:var(--hover);color:var(--a)}
+.dl{position:absolute;inset:4px;border-radius:50%;background:conic-gradient(var(--neon) calc(var(--p,0)*1%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);display:none}
+.dl.on{display:block}
+.vol{display:none;flex-direction:column;align-items:center;gap:4px;margin-top:2px}
+.vol.on{display:flex}
+#vol{writing-mode:vertical-lr;direction:rtl;width:28px;height:110px;margin:0;accent-color:var(--neon);cursor:pointer}
+#volv{font-size:11px;color:var(--soft);white-space:nowrap}
+#mute.on{color:var(--neon)}
+/* Tabs ziehen */
+.tab{transition:transform .15s}
+.tab.drag{transition:none;z-index:3;background:var(--chrome);box-shadow:0 4px 14px -4px #0006}
+.tab.drag.out{opacity:.55}
+.tabs.dragging .tab{cursor:grabbing}
+/* Suchen auf der Seite */
+.find{position:fixed;top:var(--top);left:var(--side);right:0;height:40px;display:flex;align-items:center;gap:4px;padding:0 10px;background:var(--chrome);border-bottom:1px solid var(--line)}
+.find[hidden]{display:none}
+.find>svg{color:var(--soft);flex:none;margin-right:4px}
+#findq{width:320px;height:28px;padding:0 12px;border:1px solid transparent;border-radius:14px;background:var(--field);color:var(--ink);font:13px "Segoe UI Variable Text","Segoe UI",sans-serif;outline:0;user-select:text}
+#findq:focus{border-color:var(--neon);box-shadow:0 0 0 3px color-mix(in srgb,var(--neon) 18%,transparent)}
+#findq.none{border-color:#d9534f}
+#findn{min-width:96px;padding-left:6px;font-size:12px;color:var(--soft);white-space:nowrap}
+#findn.none{color:#d9534f}
+.find .ic{width:28px;height:28px}
+/* Vorschläge unter der Adressleiste */
+html.ov,html.ov body{background:transparent}
+.sug{position:fixed;z-index:50;background:var(--chrome);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0006;padding:6px;overflow:hidden}
+.sug[hidden]{display:none}
+.sg{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;cursor:pointer;white-space:nowrap;overflow:hidden}
+.sg.on{background:var(--field)}
+.sg svg{flex:none;width:16px;height:16px;color:var(--soft)}
+.sg .st{overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-size:13px;flex:0 1 auto}
+.sg .su{overflow:hidden;text-overflow:ellipsis;color:var(--soft);font-size:12px;flex:1 1 0;min-width:0}
+.sg .sb{flex:none;font-size:11px;color:var(--neon);border:1px solid color-mix(in srgb,var(--neon) 45%,transparent);border-radius:10px;padding:1px 8px}
+.sg mark{background:none;color:var(--neon);font-weight:600}
+/* Privates Fenster */
+.chip.priv{color:#c9b8ff;background:color-mix(in srgb,#8b6cf6 28%,var(--field))}
+.chip.priv[hidden]{display:none}
+html.priv .tabs{background:color-mix(in srgb,#8b6cf6 16%,var(--strip))}
+html.priv #f{box-shadow:inset 0 0 0 1px color-mix(in srgb,#8b6cf6 45%,transparent)}
+/* Frage-Leiste (Berechtigungen, Popups) */
+.ask{position:fixed;top:calc(var(--top) + var(--findh,0px));left:var(--side);right:0;height:44px;display:flex;align-items:center;gap:10px;padding:0 12px 0 14px;background:color-mix(in srgb,var(--neon) 9%,var(--chrome));border-bottom:1px solid var(--line)}
+.ask[hidden]{display:none}
+.ask>svg{flex:none;color:var(--neon)}
+#asktext{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.askb{display:flex;gap:6px;flex:none}
+.askb button{height:30px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--chrome);color:var(--ink);font:600 12.5px "Segoe UI Variable Text","Segoe UI",sans-serif;cursor:pointer}
+.askb button:hover{background:var(--field)}
+.askb button.pri{background:var(--neon);border-color:var(--neon);color:#fff}
+.askb button:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+/* Update-Hinweis am Menü */
+#menu.upd::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+@media (prefers-reduced-motion: reduce){.tab,.tab.load i{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div class="tabs" id="tabs"></div>
+<div class="bar">
+  <button class="ic" id="back" title="Zurück (Alt+←)"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="ic" id="fwd" title="Vor (Alt+→)"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="ic" id="reload" title="Neu laden (F5)"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+  <button class="ic" id="home" title="Startseite"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button>
+  <form id="f" autocomplete="off">
+    <svg id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    <input id="url" spellcheck="false" placeholder="Suchen oder Adresse eingeben">
+    <button type="button" class="ic" id="star" title="Lesezeichen setzen (Strg+D)"><svg class="fill" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button>
+  </form>
+  <span class="chip priv" id="privb" hidden title="Privates Fenster: Vela merkt sich keinen Verlauf, keine Cookies und keine Downloads-Liste. Wenn du das letzte private Fenster schließt, ist alles weg."><svg viewBox="0 0 24 24"><path d="M3 10c2-1 4-1.5 9-1.5S19 9 21 10M5 10l1.5-5h11L19 10M4 15.5a3 3 0 1 0 6 0 3 3 0 0 0-6 0zM14 15.5a3 3 0 1 0 6 0 3 3 0 0 0-6 0zM10 15h4"/></svg><b>Privat</b></span>
+  <span class="chip" id="shield" title="Werbeblocker: blockierte Werbung und Tracker"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><b id="blocked">0</b></span>
+  <span class="chip" title="Arbeitsspeicher von Vela">RAM <b id="ram">–</b></span>
+  <button class="ic" id="menu" title="Menü"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<div class="sug" id="sug" hidden role="listbox" aria-label="Vorschläge"></div>
+<div class="find" id="findbar" hidden>
+  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+  <input id="findq" spellcheck="false" placeholder="Auf der Seite suchen …" aria-label="Auf der Seite suchen">
+  <span id="findn" aria-live="polite"></span>
+  <button class="ic" id="findprev" title="Vorheriger Treffer (Umschalt+Enter)"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button class="ic" id="findnext" title="Nächster Treffer (Enter)"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button class="ic" id="findx" title="Suche schließen (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="ask" id="askbar" hidden role="alertdialog" aria-labelledby="asktext">
+  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg>
+  <span id="asktext"></span>
+  <span class="askb" id="askbtns"></span>
+</div>
+<div class="side">
+  <button class="ic" data-page="lesezeichen" title="Lesezeichen (Strg+Umschalt+O)"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+  <button class="ic" data-page="verlauf" title="Verlauf (Strg+H)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></button>
+  <button class="ic" data-panel="notes" title="Notizen zur Seite"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg></button>
+  <button class="ic" data-page="downloads" title="Downloads (Strg+J)"><span class="dl" id="dl"></span><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
+  <button class="app" data-panel="pw" title="Passwort-Tresor" style="--a:#d4a020"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></svg></button>
+  <span class="sep"></span>
+  <button class="app" data-panel="ytm" title="YouTube Music" style="--a:#e5484d"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg></button>
+  <div class="vol" id="volbox">
+    <button class="ic" id="mute" title="Stumm schalten"></button>
+    <input type="range" id="vol" min="0" max="100" step="1" title="Lautstärke YouTube Music">
+    <span id="volv"></span>
+  </div>
+  <button class="app" data-panel="dc" title="Discord" style="--a:#7c6cff"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M15 10h.01"/></svg></button>
+  <button class="app" data-panel="wa" title="WhatsApp" style="--a:#2f9e72"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></button>
+  <span class="sep"></span>
+  <button class="ic" data-page="einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div>
+<script src="ui.js"></script>
+</body>
+</html>

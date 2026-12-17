@@ -1,0 +1,32 @@
+# Baut Vela für Windows und veröffentlicht es als GitHub-Release.
+# Startet bei einem neuen Versions-Tag (z. B. v0.7.0) oder wird von der Sicherheits-Prüfung aufgerufen.
+name: Release
+on:
+  push:
+    tags: ['v*']
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: true
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run dist:release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

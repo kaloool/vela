@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Downloads</title>
+<link rel="stylesheet" href="intern.css">
+<style>
+.bar{height:4px;background:var(--wl);border-radius:2px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--wn);border-radius:2px}
+.st{font-size:13px;white-space:nowrap}
+.st.ok{color:#2f9e72}.st.bad{color:var(--danger)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ftype{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--wn) 14%,transparent);color:var(--wn);font:700 10.5px "Segoe UI",sans-serif;text-transform:uppercase}
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <h1>Downloads</h1>
+    <div class="tools"><button class="wbtn" id="clear">Liste leeren</button></div>
+  </div>
+  <p class="muted" id="dir"></p>
+  <div class="list" id="out"></div>
+  <p class="msg" id="msg"></p>
+</main>
+<script src="intern.js"></script>
+<script src="downloads.js"></script>
+</body>
+</html>

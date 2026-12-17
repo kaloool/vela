@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Datenschutz</title>
+<link rel="stylesheet" href="intern.css">
+<style>
+.card{background:var(--wp);border:1px solid var(--wl);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.card p,.card li{color:var(--ws);margin:6px 0 0;line-height:1.5}
+.card ul{margin:6px 0 0;padding-left:20px}
+.big{font-size:15px;color:var(--wi)}
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><h1>Datenschutz</h1></div>
+  <div class="card"><p class="big">Vela hat keine Konten, keine Werbung und schickt keine Nutzungsdaten an irgendwen. Alles, was Vela sich merkt, liegt nur auf deinem PC.</p></div>
+
+  <h2>Was Vela auf deinem PC speichert</h2>
+  <div class="card"><ul>
+    <li>Lesezeichen, Verlauf, Notizen, Downloads-Liste, Einstellungen und Website-Berechtigungen</li>
+    <li>Cookies und Zwischenspeicher der Webseiten, die du besuchst (wie jeder Browser)</li>
+    <li>Kleine Vorschaubilder für die Karten auf der Startseite</li>
+  </ul><p>Ordner: %APPDATA%\Vela. Private Fenster speichern davon nichts.</p></div>
+
+  <h2>Wann Vela selbst ins Internet geht</h2>
+  <div class="card"><ul>
+    <li><b>Updates:</b> Vela fragt regelmäßig bei GitHub (github.com), ob es eine neue Version gibt, und lädt sie von dort.</li>
+    <li><b>Werbeblocker:</b> Höchstens einmal pro Woche lädt Vela neue Filterlisten von GitHub (raw.githubusercontent.com).</li>
+    <li><b>Suchen:</b> Was du in die Adressleiste tippst und keine Adresse ist, geht an deine Suchmaschine (einstellbar). Die Vorschläge beim Tippen kommen nur von deinem PC.</li>
+    <li><b>Startseite:</b> Nur wenn du ein YouTube-Video als Hintergrund wählst, lädt Vela es von youtube-nocookie.com.</li>
+    <li><b>Seitenleiste und Passwort-Tresor:</b> YouTube Music, Discord, WhatsApp und dein Passwortmanager werden erst geladen, wenn du sie öffnest.</li>
+  </ul><p>Sonst verbindet sich Vela nur mit den Webseiten, die du selbst öffnest. Es gibt keine Absturzberichte und keine Statistik.</p></div>
+
+  <h2>Alles löschen</h2>
+  <div class="card"><p>Einstellungen → Datenschutz → Cookies und Zwischenspeicher löschen, und im Verlauf auf „Verlauf löschen“. Wenn du Vela deinstallierst, kannst du auch den Ordner %APPDATA%\Vela löschen.</p></div>
+</main>
+<script src="intern.js"></script>
+</body>
+</html>

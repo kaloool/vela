@@ -1,0 +1,110 @@
+VELA 0.7 – dein eigener Browser (früher „Leuchtfeuer“)
+=====================================================
+
+Starten: Doppelklick auf "Vela" auf dem Desktop oder im Startmenü.
+         (installiert in %LOCALAPPDATA%\Programs\leuchtfeuer – der Ordner
+          heißt noch so, weil Vela das alte Leuchtfeuer ersetzt hat)
+
+Aussehen
+  Einstellungen -> Erscheinungsbild: Wie Windows / Hell / Dunkel
+  Einstellungen -> Akzentfarbe: Blau, Violett, Grün, Orange, Rosa
+  Startseite -> Hintergrund: Ruhiger Farbverlauf, Sanfte Wellen,
+               YouTube-Video oder eigenes Video (immer ohne Ton)
+
+Neu in 0.7 (bereit zum Veröffentlichen)
+  - Englisch: Einstellungen -> Sprache (Automatisch / Deutsch / English)
+  - Neutrale Startseite für neue Nutzer (deine eigenen Karten bleiben)
+  - Einstellungen -> Über Vela: Datenschutz, Lizenzen, Webseite
+  - Veröffentlichen auf GitHub: siehe "VERÖFFENTLICHEN" ganz unten
+
+Neu in 0.6
+  - Adressleiste: beim Tippen erscheinen Vorschläge aus Lesezeichen,
+    Verlauf und offenen Tabs ("Zu Tab wechseln"). Pfeiltasten + Enter.
+    Die Vorschläge kommen nur von deinem PC – nichts geht an Google & Co.
+  - Strg+Umschalt+T öffnet den zuletzt geschlossenen Tab wieder (mit seinem
+    Zurück-Verlauf), auch ganze Fenster. Liste: Menü -> Zuletzt geschlossen
+  - Privates Fenster: Strg+Umschalt+N oder Menü. Erkennst du am lila
+    "Privat"-Abzeichen. Kein Verlauf, Cookies nur bis du das letzte private
+    Fenster schließt. Rechtsklick auf Link -> "In privatem Fenster öffnen"
+  - Drucken: Strg+P. Als PDF speichern: Menü -> Als PDF speichern
+  - PDFs öffnen direkt in Vela (mit Zoom, Drucken, Speichern)
+
+Schutz (neu in 0.5)
+  - Kamera, Mikrofon, Standort, Benachrichtigungen: Vela fragt dich oben
+    in einer Leiste ("Erlauben" / "Blockieren") und merkt sich die Antwort.
+    Ändern: Einstellungen -> Website-Berechtigungen (× = Vela fragt wieder)
+  - Popups, die eine Seite ohne deinen Klick öffnen will, werden blockiert.
+    Die Leiste fragt dann: Öffnen / Immer erlauben / Schließen
+  - "Mit Google anmelden" usw. öffnet ein kleines Anmelde-Fenster. Im Titel
+    steht immer die echte Adresse – prüf sie, bevor du dein Passwort eingibst!
+  - Seite nicht erreichbar, kein Internet, unsicheres Zertifikat oder
+    Absturz: Vela zeigt eine Seite, die erklärt, was los ist.
+  - Webseiten dürfen Vela-eigene Seiten (Einstellungen usw.) weder öffnen
+    noch einbetten.
+
+Tastenkürzel
+  Strg+T              neuer Tab (oder Doppelklick in die leere Tab-Leiste)
+  Strg+N              neues Fenster
+  Strg+Umschalt+N     neues privates Fenster
+  Strg+Umschalt+T     geschlossenen Tab wieder öffnen
+  Strg+P              drucken
+  Strg+W              Tab schließen (mittlere Maustaste auf einen Tab geht auch)
+  Strg+Tab            nächster Tab
+  Strg+F              auf der Seite suchen (Enter = nächster Treffer,
+                      Umschalt+Enter = vorheriger, F3 geht auch, Esc = zu)
+  Strg+L              in die Adressleiste springen
+  Strg+D              Lesezeichen setzen/entfernen (Stern)
+  Strg+Umschalt+O     Lesezeichen
+  Strg+H              Verlauf
+  Strg+J              Downloads
+  Strg+Plus/Minus/0   Zoom größer/kleiner/normal
+  F5 / Strg+R         neu laden
+  Alt+Pfeil links     zurück, Alt+Pfeil rechts vor
+  F11                 Vollbild
+  F12                 Entwickler-Werkzeuge
+  Rechtsklick         Link in neuem Tab/Fenster, Bild speichern, Text suchen …
+
+Tabs ziehen
+  - Tab zur Seite ziehen        = Reihenfolge ändern
+  - Tab nach unten rausziehen   = eigenes Fenster
+  - Tab auf die Tab-Leiste eines anderen Vela-Fensters ziehen
+                                = Tab wandert in dieses Fenster
+
+Passwort-Tresor (Schlüssel-Symbol links)
+  Vela speichert selbst KEINE Passwörter. Der Schlüssel öffnet den
+  Tresor eines bewährten Passwortmanagers (Standard: Bitwarden, kostenlos).
+  In den Einstellungen kannst du auch Proton Pass oder 1Password wählen.
+  So geht's: Im Tresor Benutzername/Passwort kopieren, auf der Seite einfügen.
+  Der Tresor hat seinen eigenen, abgeschotteten Speicher.
+
+Sicherheits-Updates
+  Vela prüft alle paar Stunden, ob es für seinen Chromium-Motor ein
+  Sicherheits-Update gibt. Dann leuchtet am Menü (☰) ein grüner Punkt.
+  Menü -> "Sicherheits-Update installieren" (oder Einstellungen -> Jetzt
+  aktualisieren). Vela schließt sich, ein schwarzes Fenster baut die
+  neue Version (ein paar Minuten), danach startet Vela von selbst.
+  Wichtig: Dafür muss dieser Ordner (Desktop\Vela) bleiben, wo er ist.
+
+Für Bastler
+  npm start        Vela direkt aus diesem Ordner starten
+  npm run dist     Installer neu bauen (landet in dist\)
+  npm run symbol   Programmsymbol aus werkzeuge\symbol.svg neu bauen
+
+Deine Daten liegen in: %APPDATA%\Vela
+(Der alte Ordner %APPDATA%\Leuchtfeuer ist eine Sicherheitskopie und kann
+ später gelöscht werden, wenn in Vela alles da ist.)
+
+
+VERÖFFENTLICHEN (einmalig)
+  1. Impressum und Datenschutz ausfüllen: docs\impressum.html und
+     docs\datenschutz.html – alles in [[ ]] ersetzen.
+  2. Im Vela-Ordner:  node werkzeuge/github-einrichten.js DEIN-GITHUB-NAME
+  3. Auf github.com ein neues, öffentliches Repository "vela" anlegen.
+  4. git push -u origin main
+  5. GitHub -> Settings -> Pages -> Branch "main", Ordner "/docs" -> Save
+     Webseite: https://DEIN-GITHUB-NAME.github.io/vela/
+  6. Erstes Release:  git tag v0.7.0   und   git push --tags
+     GitHub baut dann Vela selbst und stellt den Installer online.
+  Danach: GitHub schaut jeden Tag nach Chromium-Sicherheitsupdates und baut
+  automatisch neue Versionen. Vorher immer "git pull", wenn du selbst etwas
+  änderst (sonst fehlen dir die automatischen Änderungen).
